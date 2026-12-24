@@ -74,7 +74,9 @@ jobs:
             os: macos-latest
             args: --mac dmg --x64 --arm64
           - name: linux-ubuntu-fedora-arch
-            os: ubuntu-latest
+            # Pinned: ubuntu-latest (26.04) ships rpm 6, which electron-builder's
+            # bundled fpm 1.9.3 can't build an .rpm with (rpmbuild exits 1).
+            os: ubuntu-24.04
             args: --linux deb rpm pacman
     runs-on: ${{ matrix.os }}
     steps:
@@ -84,7 +86,7 @@ jobs:
           node-version: 22
           cache: npm
       - name: Install Linux packaging tools (rpm, pacman)
-        if: matrix.os == 'ubuntu-latest'
+        if: startsWith(matrix.os, 'ubuntu-')
         run: sudo apt-get update && sudo apt-get install -y rpm libarchive-tools
       - run: npm ci
       - name: Build distributables
