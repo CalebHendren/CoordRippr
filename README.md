@@ -268,11 +268,13 @@ Support development on [Ko-fi](https://ko-fi.com/calebhendren).
   - LLM output is not authoritative. Verify all results against the source PDFs.
 
   ![The LLM Assist dialog showing the Genus and Species extraction toggles, the two-model delete-confirmation option with its risk note, and the second-model section, configured to run DeepSeek first and use Claude for retries and delete confirmation](docs/llm-assist.png)
-- **Colour schemes** — 🎨 in the footer switches the whole window between
-  **Midnight** (the original), **Amethyst** (Midnight with the blues replaced by
-  light purple), **Dracula** and **Nord**. Highlight colours are tuned per theme
-  so detections stay legible over a white page. The choice is saved with your
-  other settings, so it survives updates too.
+- **Appearance** — The window follows macOS's look: system font, controls,
+  toolbar, sidebar, table and sheets. **Appearance** in the footer picks
+  **System** (the default: light or dark with your OS), **Light** or **Dark**
+  (the macOS palettes), or one of four recoloured dark themes: **Midnight** (the
+  original navy), **Amethyst**, **Dracula** and **Nord**. Highlight colours are
+  tuned per theme so detections stay legible over a white page. The choice is
+  saved with your other settings, so it survives updates too.
 - **Update check** — Compares the running version against the latest GitHub
   release daily, and via a *Check for updates* button in the footer. Nothing is
   downloaded automatically.

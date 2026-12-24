@@ -32,6 +32,10 @@ import { hashHex, docFingerprint, findDuplicateFiles, countDuplicates } from './
 
 const api = window.coordrippr;
 const IS_WEB = api.platform === 'web';
+// macOS draws the traffic lights over the toolbar (see main.js), which needs room.
+if (api.os === 'darwin') document.documentElement.classList.add('mac');
+// Follow the OS until the saved theme is read (initTheme), so a dark Mac doesn't flash white.
+document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
 const PDFJS_BASE = new URL('../node_modules/pdfjs-dist/', import.meta.url);
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('build/pdf.worker.min.mjs', PDFJS_BASE).href;
@@ -1257,13 +1261,13 @@ function renderTable() {
   const flagged = rows.filter((r) => r.llm && r.llm.del).length;
   const delFlaggedBtn = $('#btn-del-flagged');
   delFlaggedBtn.classList.toggle('hidden', flagged === 0);
-  delFlaggedBtn.textContent = `🗑 Delete Flagged (${flagged})`;
+  delFlaggedBtn.textContent = `Delete Flagged (${flagged})`;
   // Deleting a detection suppresses it for good — through re-scans and every net
   // level — which is indistinguishable from the parser simply never finding it.
   // Surface the count so there is always a way back.
   const restoreBtn = $('#btn-restore-sup');
   restoreBtn.classList.toggle('hidden', state.suppressed.size === 0);
-  restoreBtn.textContent = `↩ Restore Deleted (${state.suppressed.size})`;
+  restoreBtn.textContent = `Restore Deleted (${state.suppressed.size})`;
   renderFillCols();
   refreshRowClasses();
   positionFillHandle();
@@ -3951,27 +3955,47 @@ async function switchProject(id) {
 // Colour schemes
 // ---------------------------------------------------------------------------
 
-// Ids match the :root[data-theme="…"] blocks in styles.css.
-const THEMES = [
-  ['default', 'Midnight'],
-  ['amethyst', 'Amethyst'],
-  ['dracula', 'Dracula'],
-  ['nord', 'Nord'],
+// Ids match the :root[data-theme="…"] blocks in styles.css. "system" is not a
+// block: it follows the OS and resolves to "light" or "dark". The recoloured
+// themes are all dark.
+const THEME_GROUPS = [
+  ['macOS', [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']]],
+  ['Colours', [['midnight', 'Midnight'], ['amethyst', 'Amethyst'], ['dracula', 'Dracula'], ['nord', 'Nord']]],
 ];
+const THEMES = THEME_GROUPS.flatMap(([, list]) => list);
+// The dark navy theme used to be the default and was stored as "default".
+const LEGACY_THEMES = { default: 'midnight' };
+const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+let themeChoice = 'system';
+
+function resolveTheme(id) {
+  if (id === 'system') return darkQuery.matches ? 'dark' : 'light';
+  return id;
+}
 
 function applyTheme(id) {
-  const known = THEMES.some(([key]) => key === id) ? id : 'default';
-  document.documentElement.dataset.theme = known;
-  $('#theme-select').value = known;
+  const legacy = LEGACY_THEMES[id] || id;
+  themeChoice = THEMES.some(([key]) => key === legacy) ? legacy : 'system';
+  document.documentElement.dataset.theme = resolveTheme(themeChoice);
+  $('#theme-select').value = themeChoice;
+  // Keep native parts (Electron's window frame, menus, file dialogs) in step.
+  api.setThemeSource?.(themeChoice === 'system' ? 'system' : themeChoice === 'light' ? 'light' : 'dark');
 }
 
 async function initTheme() {
   const sel = $('#theme-select');
-  sel.innerHTML = THEMES.map(([id, label]) => `<option value="${id}">${escapeHtml(label)}</option>`).join('');
-  applyTheme(await getSetting('theme', 'default'));
+  sel.innerHTML = THEME_GROUPS.map(([group, list]) => `<optgroup label="${escapeHtml(group)}">${
+    list.map(([id, label]) => `<option value="${id}">${escapeHtml(label)}</option>`).join('')
+  }</optgroup>`).join('');
+  const saved = await getSetting('theme', 'system');
+  applyTheme(saved);
+  if (saved in LEGACY_THEMES) setSetting('theme', themeChoice);
   sel.addEventListener('change', () => {
     applyTheme(sel.value);
     setSetting('theme', sel.value);
+  });
+  darkQuery.addEventListener('change', () => {
+    if (themeChoice === 'system') document.documentElement.dataset.theme = resolveTheme('system');
   });
 }
 
