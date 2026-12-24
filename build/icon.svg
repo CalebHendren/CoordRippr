@@ -1,115 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <!--
-    CoordRippr app icon: a globe with a scythe across it, laid out on Apple's
-    macOS icon grid (1024 canvas, 824 x 824 rounded-square body inset 100 px), so
-    the Dock shows it at the same size as every other app. The artwork is drawn
-    in the original 1024 coordinates and scaled into the body.
-  -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#26385e"/>
-      <stop offset="0.55" stop-color="#152140"/>
-      <stop offset="1" stop-color="#0b1226"/>
+      <stop offset="0" stop-color="#2d4a86"/>
+      <stop offset="1" stop-color="#0e1a3d"/>
     </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="58%" r="50%">
-      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    <radialGradient id="ocean" cx="0.38" cy="0.32" r="0.8">
+      <stop offset="0" stop-color="#7fd0ff"/>
+      <stop offset="0.45" stop-color="#2f8fe6"/>
+      <stop offset="1" stop-color="#0d3d8c"/>
     </radialGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/>
-      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
+    <radialGradient id="land" cx="0.38" cy="0.32" r="0.8">
+      <stop offset="0" stop-color="#9be58a"/>
+      <stop offset="0.5" stop-color="#46b35a"/>
+      <stop offset="1" stop-color="#1d6a35"/>
+    </radialGradient>
+    <radialGradient id="shine" cx="0.35" cy="0.25" r="0.5">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="0.36" cy="0.30" r="0.85">
+      <stop offset="0.55" stop-color="#001033" stop-opacity="0"/>
+      <stop offset="1" stop-color="#001033" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="woodL" gradientUnits="userSpaceOnUse" x1="496" y1="526" x2="524" y2="544">
+      <stop offset="0" stop-color="#d89a58"/>
+      <stop offset="0.5" stop-color="#a5642d"/>
+      <stop offset="1" stop-color="#6b3c18"/>
     </linearGradient>
-    <radialGradient id="sphere" cx="38%" cy="30%" r="80%">
-      <stop offset="0" stop-color="#a5e4ff"/>
-      <stop offset="0.35" stop-color="#2fb2f0"/>
-      <stop offset="0.75" stop-color="#0a6fc2"/>
-      <stop offset="1" stop-color="#06407a"/>
-    </radialGradient>
-    <radialGradient id="limb" cx="50%" cy="50%" r="50%">
-      <stop offset="0.82" stop-color="#000" stop-opacity="0"/>
-      <stop offset="1" stop-color="#001a3a" stop-opacity="0.45"/>
-    </radialGradient>
-    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0.6">
+    <linearGradient id="pegG" gradientUnits="userSpaceOnUse" x1="474" y1="588" x2="458" y2="612">
+      <stop offset="0" stop-color="#dba060"/>
+      <stop offset="1" stop-color="#8a5124"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0.3" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.4" stop-color="#dde3ea"/>
-      <stop offset="0.75" stop-color="#a3adba"/>
-      <stop offset="1" stop-color="#6f7a88"/>
+      <stop offset="0.45" stop-color="#e3e8ef"/>
+      <stop offset="1" stop-color="#b4beca"/>
     </linearGradient>
-    <linearGradient id="wood" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#6b4220"/>
-      <stop offset="0.5" stop-color="#a26a35"/>
-      <stop offset="1" stop-color="#c58a4c"/>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c98a4b"/>
+      <stop offset="0.5" stop-color="#9a5e2b"/>
+      <stop offset="1" stop-color="#6b3c18"/>
     </linearGradient>
-    <linearGradient id="collar" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#9aa6b5"/>
-      <stop offset="1" stop-color="#4b5563"/>
-    </linearGradient>
-    <filter id="iconShadow" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.3"/>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.35"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <filter id="drop" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000818" flood-opacity="0.5"/>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+      <feOffset dy="8"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.4"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <clipPath id="body">
-      <rect x="100" y="100" width="824" height="824" rx="185"/>
-    </clipPath>
-    <clipPath id="globeClip">
-      <circle cx="500" cy="600" r="268"/>
-    </clipPath>
+    <clipPath id="globeClip"><circle cx="500" cy="550" r="255"/></clipPath>
+    <clipPath id="bodyClip"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
   </defs>
 
   <!-- body -->
-  <g filter="url(#iconShadow)">
+  <g filter="url(#drop)">
     <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
   </g>
+  <g clip-path="url(#bodyClip)">
 
-  <g clip-path="url(#body)">
-    <rect x="100" y="100" width="824" height="824" fill="url(#glow)"/>
-
-    <!-- artwork in the original 1024 frame, scaled into the 824 body -->
-    <g transform="translate(100 100) scale(0.8175) translate(-8 -8)">
-      <!-- globe -->
-      <g filter="url(#drop)">
-        <circle cx="500" cy="600" r="268" fill="url(#sphere)"/>
-      </g>
-      <g clip-path="url(#globeClip)" stroke="#e6f6ff" stroke-width="6" fill="none" opacity="0.5">
-        <ellipse cx="500" cy="600" rx="92" ry="268"/>
-        <ellipse cx="500" cy="600" rx="184" ry="268"/>
-        <line x1="500" y1="332" x2="500" y2="868"/>
-        <ellipse cx="500" cy="600" rx="268" ry="86"/>
-        <ellipse cx="500" cy="466" rx="228" ry="60"/>
-        <ellipse cx="500" cy="734" rx="228" ry="60"/>
-      </g>
-      <circle cx="500" cy="600" r="268" fill="url(#limb)"/>
-      <circle cx="500" cy="600" r="266" fill="none" stroke="#c9eeff" stroke-width="5" opacity="0.6"/>
-      <!-- specular highlight -->
-      <ellipse cx="404" cy="468" rx="112" ry="64" fill="#ffffff" opacity="0.28"
-               transform="rotate(-28 404 468)"/>
-
-      <!-- scythe -->
-      <g filter="url(#drop)">
-        <!-- snath (handle) -->
-        <line x1="300" y1="936" x2="806" y2="252" stroke="#4a2d13" stroke-width="44" stroke-linecap="round"/>
-        <line x1="300" y1="936" x2="806" y2="252" stroke="url(#wood)" stroke-width="32" stroke-linecap="round"/>
-        <line x1="306" y1="922" x2="800" y2="254" stroke="#e0a669" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
-        <!-- grip peg -->
-        <line x1="520" y1="642" x2="594" y2="686" stroke="#4a2d13" stroke-width="34" stroke-linecap="round"/>
-        <line x1="522" y1="644" x2="590" y2="684" stroke="url(#wood)" stroke-width="22" stroke-linecap="round"/>
-        <!-- blade -->
-        <path d="M 812 268
-                 C 668 106, 420 62, 196 170
-                 C 400 148, 606 208, 776 322
-                 Z"
-              fill="url(#steel)" stroke="#3b4656" stroke-width="7" stroke-linejoin="round"/>
-        <!-- collar -->
-        <circle cx="806" cy="252" r="30" fill="url(#collar)" stroke="#1f2937" stroke-width="6"/>
-        <circle cx="798" cy="243" r="9" fill="#ffffff" opacity="0.5"/>
-      </g>
-      <!-- blade edge glint -->
-      <path d="M 220 166 C 420 82, 640 120, 796 258"
-            fill="none" stroke="#ffffff" stroke-width="7" opacity="0.7" stroke-linecap="round"/>
+    <!-- globe -->
+    <g filter="url(#soft)">
+      <circle cx="500" cy="550" r="255" fill="url(#ocean)"/>
     </g>
+    <g clip-path="url(#globeClip)">
+      <!-- continents (stylised Americas) -->
+      <path fill="url(#land)" d="M330 360 C380 320 470 330 500 360 C530 395 500 430 470 440 C440 450 450 490 480 505 C520 525 560 560 545 600 C530 640 495 640 500 690 C505 740 470 790 440 810 C430 760 420 720 395 690 C370 655 390 610 370 585 C345 555 300 560 280 520 C262 480 290 395 330 360 Z"/>
+      <path fill="url(#land)" d="M600 360 C650 345 720 380 745 430 C760 470 730 490 700 480 C680 470 660 500 690 530 C720 560 760 590 740 640 C720 690 670 700 650 660 C630 620 640 590 610 570 C580 550 560 500 575 460 C585 430 570 380 600 360 Z"/>
+      <!-- graticule -->
+      <g fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="5">
+        <line x1="245" y1="550" x2="755" y2="550"/>
+        <line x1="245" y1="422" x2="755" y2="422"/>
+        <line x1="245" y1="678" x2="755" y2="678"/>
+        <line x1="245" y1="329" x2="755" y2="329"/>
+        <line x1="245" y1="771" x2="755" y2="771"/>
+        <ellipse cx="500" cy="550" rx="90" ry="255"/>
+        <ellipse cx="500" cy="550" rx="180" ry="255"/>
+        <line x1="500" y1="295" x2="500" y2="805"/>
+      </g>
+      <circle cx="500" cy="550" r="255" fill="url(#shine)"/>
+      <circle cx="500" cy="550" r="255" fill="url(#shade)"/>
+    </g>
+    <circle cx="500" cy="550" r="253" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="4"/>
 
-    <rect x="100" y="100" width="824" height="824" fill="url(#sheen)"/>
+    <!-- scythe -->
+    <g filter="url(#soft)">
+      <!-- hand grip: tapered peg, dark ferrule at the handle, round knob -->
+      <path d="M457.7 612.5 L474.3 587.5 L523 623 L509 643 Z" fill="url(#pegG)"/>
+      <circle cx="526" cy="642" r="20" fill="#b8763a"/>
+      <circle cx="520" cy="636" r="8" fill="#e6b073" opacity="0.7"/>
+      <!-- snath (ends inside collar) -->
+      <line x1="285" y1="872" x2="730" y2="205" stroke="url(#woodL)" stroke-width="36" stroke-linecap="round"/>
+      <path d="M473.2 625.2 L492 597 L502 603.7 L483.2 631.9 Z" fill="#4a2a10"/>
+      <path d="M492 597 L502 603.7 L499 608 L489 601.3 Z" fill="#7a4a22"/>
+      <!-- blade (heel runs under collar) -->
+      <path fill="url(#steel)" stroke="#e9eef5" stroke-width="5" stroke-linejoin="round" d="M752 190 C600 84 380 118 214 330 C400 210 590 212 730 236 Z"/>
+      <path fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" d="M232 312 C410 210 590 214 712 236"/>
+      <path fill="none" stroke="#1a2547" stroke-opacity="0.55" stroke-width="3" d="M226 336 C410 222 580 226 676 238"/>
+      <!-- collar -->
+      <rect x="-28" y="-44" width="56" height="88" rx="12" fill="#56606e" transform="translate(730 210) rotate(33.5)"/>
+      <rect x="-28" y="-44" width="56" height="12" rx="6" fill="#8a95a3" transform="translate(730 210) rotate(33.5)"/>
+      <rect x="-28" y="32" width="56" height="12" rx="6" fill="#3e4652" transform="translate(730 210) rotate(33.5)"/>
+      <circle cx="730" cy="210" r="9" fill="#9aa5b3"/>
+      <circle cx="728" cy="208" r="4" fill="#d5dbe3"/>
+    </g>
   </g>
 </svg>
