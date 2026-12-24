@@ -1,72 +1,86 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!--
+    CoordRippr app icon, laid out on Apple's macOS icon grid: a 1024 canvas with an
+    824 x 824 rounded-square body inset 100 px, so the Dock shows it at the same
+    size as every other app. A torn page with one coordinate highlighted, and a
+    map pin for where it points.
+  -->
   <defs>
-    <radialGradient id="bg" cx="35%" cy="28%" r="90%">
-      <stop offset="0%" stop-color="#1e2a44"/>
-      <stop offset="60%" stop-color="#131a2b"/>
-      <stop offset="100%" stop-color="#0a0e18"/>
-    </radialGradient>
-    <radialGradient id="sphere" cx="38%" cy="30%" r="85%">
-      <stop offset="0%" stop-color="#7dd3fc"/>
-      <stop offset="45%" stop-color="#0ea5e9"/>
-      <stop offset="80%" stop-color="#0369a1"/>
-      <stop offset="100%" stop-color="#075985"/>
-    </radialGradient>
-    <linearGradient id="steel" x1="0%" y1="0%" x2="100%" y2="60%">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="45%" stop-color="#cbd5e1"/>
-      <stop offset="75%" stop-color="#94a3b8"/>
-      <stop offset="100%" stop-color="#64748b"/>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5AB0FF"/>
+      <stop offset="1" stop-color="#0A60DD"/>
     </linearGradient>
-    <linearGradient id="wood" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#5c3a1a"/>
-      <stop offset="50%" stop-color="#8b5a2b"/>
-      <stop offset="100%" stop-color="#a9713a"/>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="globeClip">
-      <circle cx="500" cy="600" r="268"/>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EEF2F7"/>
+    </linearGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF6A5F"/>
+      <stop offset="1" stop-color="#E2261C"/>
+    </linearGradient>
+    <filter id="iconShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.28"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#00245E" flood-opacity="0.35"/>
+    </filter>
+    <clipPath id="squircle">
+      <rect x="100" y="100" width="824" height="824" rx="185"/>
     </clipPath>
   </defs>
 
-  <!-- background tile -->
-  <rect x="8" y="8" width="1008" height="1008" rx="196" fill="url(#bg)"/>
-  <rect x="8" y="8" width="1008" height="1008" rx="196" fill="none"
-        stroke="#2c3a5c" stroke-width="6" opacity="0.7"/>
-
-  <!-- globe -->
-  <circle cx="500" cy="600" r="268" fill="url(#sphere)"/>
-  <g clip-path="url(#globeClip)" stroke="#e0f2fe" stroke-width="7" fill="none" opacity="0.55">
-    <!-- meridians -->
-    <ellipse cx="500" cy="600" rx="92" ry="268"/>
-    <ellipse cx="500" cy="600" rx="184" ry="268"/>
-    <line x1="500" y1="332" x2="500" y2="868"/>
-    <!-- parallels -->
-    <ellipse cx="500" cy="600" rx="268" ry="86"/>
-    <ellipse cx="500" cy="466" rx="228" ry="60"/>
-    <ellipse cx="500" cy="734" rx="228" ry="60"/>
+  <!-- body -->
+  <g filter="url(#iconShadow)">
+    <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#body)"/>
   </g>
-  <circle cx="500" cy="600" r="268" fill="none" stroke="#bae6fd" stroke-width="10" opacity="0.85"/>
-  <!-- specular highlight -->
-  <ellipse cx="404" cy="472" rx="118" ry="74" fill="#ffffff" opacity="0.18"
-           transform="rotate(-28 404 472)"/>
+  <g clip-path="url(#squircle)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#sheen)"/>
+    <!-- faint latitude / longitude grid behind the page -->
+    <g stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="6" fill="none">
+      <line x1="100" y1="306" x2="924" y2="306"/>
+      <line x1="100" y1="512" x2="924" y2="512"/>
+      <line x1="100" y1="718" x2="924" y2="718"/>
+      <line x1="306" y1="100" x2="306" y2="924"/>
+      <line x1="512" y1="100" x2="512" y2="924"/>
+      <line x1="718" y1="100" x2="718" y2="924"/>
+    </g>
+  </g>
 
-  <!-- scythe: snath (handle) sweeping across in front of the globe -->
-  <line x1="288" y1="952" x2="806" y2="252" stroke="#3d2712" stroke-width="46" stroke-linecap="round"/>
-  <line x1="288" y1="952" x2="806" y2="252" stroke="url(#wood)" stroke-width="34" stroke-linecap="round"/>
-  <!-- grip peg -->
-  <line x1="518" y1="640" x2="596" y2="686" stroke="#3d2712" stroke-width="34" stroke-linecap="round"/>
-  <line x1="520" y1="642" x2="590" y2="682" stroke="url(#wood)" stroke-width="24" stroke-linecap="round"/>
+  <!-- torn page -->
+  <g filter="url(#soft)">
+    <path d="M 318 214 H 640 L 734 308 V 742
+             L 707 770 L 680 744 L 653 772 L 626 746 L 599 774 L 572 748 L 545 776
+             L 518 750 L 491 778 L 464 752 L 437 780 L 410 754 L 383 782 L 356 756
+             L 329 784 L 290 758 V 242 Q 290 214 318 214 Z"
+          fill="url(#paper)"/>
+  </g>
+  <!-- folded corner -->
+  <path d="M 640 214 V 280 Q 640 308 668 308 H 734 Z" fill="#D3DBE6"/>
 
-  <!-- blade collar -->
-  <circle cx="806" cy="252" r="30" fill="#475569" stroke="#1e293b" stroke-width="6"/>
+  <!-- text lines -->
+  <g fill="#C9D1DC">
+    <rect x="346" y="296" width="250" height="24" rx="12"/>
+    <rect x="346" y="356" width="332" height="24" rx="12"/>
+    <rect x="346" y="536" width="300" height="24" rx="12"/>
+    <rect x="346" y="596" width="220" height="24" rx="12"/>
+    <rect x="346" y="656" width="180" height="24" rx="12"/>
+  </g>
+  <!-- the highlighted coordinate -->
+  <rect x="330" y="424" width="364" height="64" rx="12" fill="#FFD60A"/>
+  <rect x="352" y="444" width="122" height="24" rx="12" fill="#5B4A00" fill-opacity="0.75"/>
+  <rect x="494" y="444" width="178" height="24" rx="12" fill="#5B4A00" fill-opacity="0.75"/>
 
-  <!-- blade: crescent sweeping left over the globe -->
-  <path d="M 812 268
-           C 668 106, 420 62, 196 170
-           C 400 148, 606 208, 776 322
-           Z"
-        fill="url(#steel)" stroke="#334155" stroke-width="8" stroke-linejoin="round"/>
-  <!-- blade edge glint -->
-  <path d="M 216 168
-           C 420 80, 640 118, 800 260"
-        fill="none" stroke="#ffffff" stroke-width="7" opacity="0.5" stroke-linecap="round"/>
+  <!-- map pin -->
+  <g filter="url(#soft)">
+    <path d="M 700 842
+             C 664 778, 608 736, 608 662
+             A 92 92 0 1 1 792 662
+             C 792 736, 736 778, 700 842 Z"
+          fill="url(#pin)"/>
+  </g>
+  <circle cx="700" cy="662" r="36" fill="#FFFFFF"/>
 </svg>

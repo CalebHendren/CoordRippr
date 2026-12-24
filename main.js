@@ -1,6 +1,6 @@
 // CoordRippr Electron main process (`npm start`). Prereq: `npm install` — needs
 // network to download Electron. Renderer/UI code lives in src/.
-import { app, BrowserWindow, ipcMain, dialog, shell } from 'electron';
+import { app, BrowserWindow, ipcMain, dialog, shell, nativeTheme } from 'electron';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import { constants as fsConstants } from 'node:fs';
@@ -95,7 +95,14 @@ function createWindow() {
     minWidth: 980,
     minHeight: 620,
     title: 'CoordRippr',
+    // Window colour before the page paints, so a dark OS doesn't flash white.
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#323232' : '#ececec',
     icon: path.join(__dirname, 'build', 'icon.png'),
+    // macOS: no separate title bar; the toolbar is unified with it and the
+    // traffic lights sit inset on its left, as in Finder, Mail or Preview.
+    ...(process.platform === 'darwin'
+      ? { titleBarStyle: 'hiddenInset', trafficLightPosition: { x: 18, y: 20 } }
+      : {}),
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
@@ -125,6 +132,12 @@ function createWindow() {
   });
   return win;
 }
+
+// The renderer's appearance choice, so native parts (title bar, menus, file
+// dialogs) and prefers-color-scheme match it.
+ipcMain.handle('set-theme-source', (_e, source) => {
+  if (['system', 'light', 'dark'].includes(source)) nativeTheme.themeSource = source;
+});
 
 ipcMain.handle('choose-folder', async () => {
   const res = await dialog.showOpenDialog({ properties: ['openDirectory'] });

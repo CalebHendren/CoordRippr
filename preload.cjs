@@ -2,6 +2,8 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('coordrippr', {
   platform: 'electron',
+  os: process.platform,
+  setThemeSource: (source) => ipcRenderer.invoke('set-theme-source', source),
   chooseFolder: () => ipcRenderer.invoke('choose-folder'),
   choosePdfs: () => ipcRenderer.invoke('choose-pdfs'),
   readFile: (p) => ipcRenderer.invoke('read-file', p),
